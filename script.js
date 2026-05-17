@@ -1,28 +1,25 @@
-const simpan = document.getElementById("btnSimpan")
-const card = document.getElementById("card")
+const simpan = $("#btnSimpan")
+const card = $("#card")
 
-const inputNama = document.getElementById("inputNama")
-const inputEmail = document.getElementById("inputEmail")
-const inputNim = document.getElementById("inputNim")
+const inputNama = $("#inputNama")
+const inputEmail = $("#inputEmail")
+const inputNim = $("#inputNim")
 
-simpan.addEventListener("click", function() {
-	let nama = document.createElement("p")
-	let email = document.createElement("p")
-	let nim = document.createElement("p")
+simpan.click(function() {
+	const nama = $("<p></p>")
+	const email = $("<p></p>")
+	const nim = $("<p></p>")
 
-	nama.className = "classNama"
-	email.className = "classEmail"
-	nim.className = "classNim"
+	nama.addClass("classNama")
+	email.addClass("classEmail")
+	nim.addClass("classNim")
+	
+	nama.html(inputNama.val())
+	email.html(inputEmail.val())
+	nim.html(inputNim.val())
 
-	nama.innerHTML = inputNama.value
-	email.innerHTML = inputEmail.value
-	nim.innerHTML = inputNim.value
-
-	card.appendChild(nama)
-	card.appendChild(email)
-	card.appendChild(nim)
-
-	console.log(nama.innerHTML)
-	console.log(email.innerHTML)
-	console.log(nim.innerHTML)
+	card.append(nama)
+	card.append(email)
+	card.append(nim)
 })
+
